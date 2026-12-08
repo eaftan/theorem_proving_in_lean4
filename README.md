@@ -28,6 +28,21 @@ and DejaVu fonts. From the repository root, run:
 uv run --locked scripts/print-book.py --published
 ```
 
+If you just cloned this, and get 
+```
+Book sources have local changes; build the HTML locally and use --html-dir.
+```
+on `uv run --locked scripts/print-book.py  --published --paper Letter`, then you will need to build the html files. For this do:
+```
+cd book/
+lake exe tpil
+```
+You can see the files created in `book/_out/html-multi/`. Now point to the created html files: 
+```
+HTML=book/_out/html-multi/
+uv run --locked scripts/print-book.py  --html-dir $HTML --paper letter
+```
+
 The PDF is written to `print/Theorem-Proving-in-Lean-4.pdf`.
 Add `--paper A4` to generate an A4 copy.
 
